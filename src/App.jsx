@@ -1,197 +1,249 @@
-import { useEffect, useState } from "react";
+import React, { useState } from 'react';
+import { ArrowUpRight, Download, MapPin, Radio, BrainCircuit, Database, Terminal } from 'lucide-react';
 
-const navItems = [
-  { id: "home", label: "Start" },
-  { id: "about", label: "Profile" },
-  { id: "work", label: "Work" },
-  { id: "projects", label: "Builds" },
-  { id: "contact", label: "Contact" },
-];
+const github = 'https://github.com/NitexnNikhil';
+const resume = '/assets/Nikhil-Pathrabe-Resume.pdf';
+const email = 'pathrabenikhil23@gmail.com';
 
-const experience = [
-  "Designed and developed an AI Interview Agent using agent-based architecture, LLMs, STT, TTS, and LiveKit.",
-  "Built and integrated production deployment workflows with CI/CD pipelines to support reliable releases.",
-  "Developed a RAG-based system achieving approximately 90% retrieval accuracy.",
-  "Worked on production systems with approximately 90% system uptime and successful client adoption.",
-  "Contributed to deployment and delivery of an AI project serving approximately 2 lakh students.",
+const work = [
+  {
+    title: 'AI interview agent',
+    summary: 'I built a voice agent that asks interview questions, listens to spoken answers and generates follow-ups. I worked on turn detection so a pause in an answer doesn’t automatically trigger the next question.',
+    stack: ['Python', 'LiveKit', 'Deepgram', 'Azure OpenAI', 'Google Cloud'],
+  },
+  {
+    title: 'Document retrieval for AI assistants',
+    summary: 'I split documents into searchable passages and combined keyword and semantic search. This lets the assistant find exact terms as well as questions phrased differently from the source text.',
+    stack: ['Python', 'RAG', 'Embeddings', 'Hybrid search'],
+  },
+  {
+    title: 'Job listing crawler',
+    summary: 'I built a pipeline to collect new roles from company job boards, filter them by role and export the results as CSV. I used Redis to track listings between runs.',
+    stack: ['Python', 'Firecrawl', 'PostgreSQL', 'Upstash Redis'],
+  },
 ];
 
 const projects = [
   {
-    number: "01",
-    title: "AI Interview Agent",
-    description:
-      "An AI-powered interview agent capable of conducting interactive interview workflows with real-time communication, language model capabilities, and speech interfaces.",
-    tech: ["LiveKit", "LLM", "GPT-5.4 mini", "STT", "TTS", "GCP"],
-    proof: "deployed for ≈2 lakh students",
+    title: 'Streaming voice assistant', repo: 'ollama-phanon-pocs', category: 'Voice AI',
+    summary: 'Starts speaking before Gemini finishes its reply. The app batches incoming text, synthesizes speech with Phonon and streams audio to the browser over a WebSocket.',
+    stack: ['Python', 'Gemini', 'Ollama', 'Streamlit'],
   },
   {
-    number: "02",
-    title: "Job Data Crawler",
-    description:
-      "A crawler that collects the latest uploaded job postings, stores and manages the data in PostgreSQL, and enables timely notification of new job updates.",
-    tech: ["PyWrite", "PostgreSQL", "Data crawling"],
-    proof: "fresh listings, faster signals",
+    title: 'Readiness report API', repo: 'readiness-api', category: 'Backend & data',
+    summary: 'Turns assessment JSON into HTML and PDF reports. If browser-based PDF generation is unavailable, the API switches to a local renderer.',
+    stack: ['FastAPI', 'Python', 'HTML', 'PDF'],
+  },
+  {
+    title: 'Speech-to-text service', repo: 'stt_service', category: 'Voice AI',
+    summary: 'Sends an audio file to Deepgram, extracts the transcript from its JSON response and saves the text for later processing.',
+    stack: ['Go', 'Deepgram', 'JSON'],
+  },
+  {
+    title: 'Redis export utility', repo: 'migration', category: 'Backend & data',
+    summary: 'Exports Upstash data in parallel batches. Choose fast multi-key reads for string values or a full backup that captures key types and expiry times.',
+    stack: ['Python', 'Redis', 'Multithreading'],
+  },
+  {
+    title: 'Multilingual tour guide', repo: 'Tour-Guide-Agent', category: 'Voice AI',
+    summary: 'Records a spoken question, selects a response language and reads the answer aloud. Conversation history gives the guide context for follow-up questions.',
+    stack: ['Python', 'Speech recognition', 'TTS'],
+  },
+  {
+    title: 'City tour optimizer', repo: 'Travelling-Salesman-City-Tour-Optimizer', category: 'Applications',
+    summary: 'Reads stops from a CSV, computes distances with the Haversine formula and uses a greedy heuristic to plan a tour. The route exports as GeoJSON for mapping.',
+    stack: ['Python', 'Algorithms', 'GeoJSON'],
+  },
+  {
+    title: 'LiveKit RPC demo', repo: 'RPC-Calling', category: 'Voice AI',
+    summary: 'Demonstrates how a participant can call a function on a LiveKit agent and receive a personalized greeting based on their room identity.',
+    stack: ['Python', 'LiveKit', 'RPC'],
+  },
+  {
+    title: 'Interview question extractor', repo: 'MAANG-Question-Extractor', category: 'Backend & data',
+    summary: 'Filters a JSON question bank by company, writes the selected interview questions to a separate file and uploads the result to Upstash.',
+    stack: ['Python', 'JSON', 'Redis'],
+  },
+  {
+    title: 'TrueFit health app', repo: 'Truefit-Health-Application', category: 'Applications',
+    summary: 'An Android project for finding doctors, browsing medicines and booking lab tests. The repository includes the application package and a walkthrough.',
+    stack: ['Java', 'Android', 'SQLite'],
+  },
+  {
+    title: 'Camera motion detection', repo: 'Python-Face-Detection-System', category: 'Applications',
+    summary: 'Compares successive video frames to identify regions where movement occurs and trigger an alert.',
+    stack: ['Python', 'OpenCV'],
+  },
+  {
+    title: 'Gemini chat', repo: 'streamlit', category: 'Applications',
+    summary: 'A text chat interface that keeps the current conversation in Streamlit session state across page reruns.',
+    stack: ['Python', 'Gemini', 'Streamlit'],
+  },
+  {
+    title: 'Project scaffolding tool', repo: 'project-creation', category: 'Backend & data',
+    summary: 'Converts a text directory tree into folders and files on disk, handling tree symbols, comments and quoted paths across operating systems.',
+    stack: ['Python', 'CLI', 'File systems'],
   },
 ];
 
-const skillGroups = [
-  { label: "AI / LLM", items: ["LLM Integration", "AI Agents", "RAG", "Retrieval Systems"] },
-  { label: "Speech / Realtime", items: ["STT", "TTS", "LiveKit"] },
-  { label: "Backend / Data", items: ["Python", "PostgreSQL", "Data Crawling"] },
-  { label: "Cloud / DevOps", items: ["GCP", "CI/CD", "Deployment Pipelines"] },
+const skills = [
+  [Radio, 'Real-time voice', 'LiveKit, Deepgram, speech recognition, speech synthesis, turn detection, WebSockets'],
+  [BrainCircuit, 'AI & retrieval', 'Gemini, Azure OpenAI, LangChain, RAG, embeddings, hybrid search'],
+  [Terminal, 'Backend development', 'Python, FastAPI, Go, Java, Spring Boot, REST APIs, Pytest'],
+  [Database, 'Data & delivery', 'PostgreSQL, Redis, MySQL, Google Cloud Run, AWS, GitHub Actions, CI/CD'],
 ];
 
-function ArrowIcon() {
+const stages = [
+  ['Listen', 'LiveKit carries microphone audio into the session. Speech detection helps distinguish a short pause from the end of an answer.'],
+  ['Respond', 'The language model uses the transcript and the interview history to choose a follow-up question.'],
+  ['Speak', 'Text-to-speech converts the reply into audio that streams back to the candidate through the room.'],
+];
+
+function VoiceFlow() {
+  const [stage, setStage] = useState(0);
   return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M3 8h9M8 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function ExternalIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M9 3h4v4M13 3 7 9M12 9v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function App() {
-  const [activeSection, setActiveSection] = useState("home");
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const sections = navItems
-      .map(({ id }) => document.getElementById(id))
-      .filter(Boolean);
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActiveSection(visible.target.id);
-      },
-      { rootMargin: "-18% 0px -62% 0px", threshold: [0.1, 0.3, 0.6] }
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  const navigate = (id) => {
-    setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  return (
-    <div className="site-shell">
-      <div className="grain" aria-hidden="true" />
-      <aside className="index-rail" aria-label="Page index">
-        <a className="wordmark" href="#home" onClick={(event) => { event.preventDefault(); navigate("home"); }}>
-          <span className="wordmark-mark">NP<span>/</span></span>
-          <span className="wordmark-name">Nikhil<br />Pathrabe</span>
-        </a>
-        <div className="rail-nav">
-          {navItems.map((item, index) => (
-            <button
-              type="button"
-              key={item.id}
-              className={activeSection === item.id ? "rail-link is-active" : "rail-link"}
-              onClick={() => navigate(item.id)}
-            >
-              <span className="rail-number">0{index + 1}</span>
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </div>
-        <div className="rail-footer"><span className="status-dot" /> available for meaningful builds</div>
-      </aside>
-
-      <header className="mobile-header">
-        <a className="mobile-wordmark" href="#home" onClick={(event) => { event.preventDefault(); navigate("home"); }}>
-          NP<span>/</span>
-        </a>
-        <button className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="mobile-nav" onClick={() => setMenuOpen((open) => !open)}>
-          <span>{menuOpen ? "Close" : "Index"}</span><i aria-hidden="true">{menuOpen ? "×" : "＋"}</i>
-        </button>
-        {menuOpen && (
-          <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile page index">
-            {navItems.map((item, index) => (
-              <button type="button" key={item.id} onClick={() => navigate(item.id)}>
-                <span>0{index + 1}</span>{item.label}
-              </button>
-            ))}
-          </nav>
-        )}
-      </header>
-
-      <main className="content">
-        <section className="hero section" id="home">
-          <div className="hero-copy reveal">
-            <p className="eyebrow"><span className="status-dot" /> AI ENGINEER / SOFTWARE DEVELOPER</p>
-            <h1>I build AI systems<br /><em>that hold up</em><br />in the real world.</h1>
-            <p className="hero-intro">From interview agents to retrieval systems, I turn ambitious ideas into dependable, deployable products.</p>
-            <div className="hero-actions">
-              <button className="button button-primary" type="button" onClick={() => navigate("projects")}>Explore the work <ArrowIcon /></button>
-              <a className="text-link" href="/assets/nikhil-pathrabe-resume.pdf" download="Nikhil-Pathrabe-Resume.pdf">Download resume <ArrowIcon /></a>
-            </div>
-          </div>
-          <div className="hero-art reveal reveal-delay" aria-label="Nikhil Pathrabe monogram mark">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="orbit orbit-three" />
-            <div className="crosshair crosshair-top" />
-            <div className="crosshair crosshair-bottom" />
-            <div className="hero-monogram"><span>NP</span><small>/ 01</small></div>
-            <div className="art-label art-label-top">SYSTEMS / HUMAN<br />SCALE / PRACTICAL</div>
-            <div className="art-label art-label-bottom">19° 06′ 25″ N<br />AI / DELIVERY</div>
-          </div>
-          <div className="hero-bottomline"><span>Based in India</span><span>Scroll to inspect <span className="scroll-arrow">↓</span></span><span>© 2026</span></div>
-        </section>
-
-        <section className="about section section-lined" id="about">
-          <div className="section-heading"><span className="section-index">01 /</span><h2>Profile <span>signal</span></h2></div>
-          <div className="about-grid">
-            <div className="about-lead"><p className="large-copy">AI Engineer with 1 year of industry experience building <strong>AI-powered agents</strong>, RAG-based systems, and production deployment workflows.</p><p className="body-copy">Experienced in agent development, LLM integration, speech technologies, CI/CD, cloud deployment, and data crawling. The goal is straightforward: make complex systems useful, reliable, and ready for the people who depend on them.</p></div>
-            <div className="metric-stack">
-              <div className="metric"><strong>≈2L</strong><span>students reached through deployed AI systems</span></div>
-              <div className="metric"><strong>≈90%</strong><span>retrieval accuracy on a RAG-based system</span></div>
-              <div className="metric"><strong>≈90%</strong><span>system uptime across production work</span></div>
-            </div>
-          </div>
-        </section>
-
-        <section className="work section section-lined" id="work">
-          <div className="section-heading"><span className="section-index">02 /</span><h2>Experience <span>in motion</span></h2></div>
-          <div className="experience-card">
-            <div className="experience-meta"><span>SEP 2025 — PRESENT</span><span className="company-mark">BOOTCODING<br />PVT. LTD.</span></div>
-            <div className="experience-main"><h3>AI Engineer</h3><p>Building and shipping AI products that connect language, speech, retrieval, and deployment.</p><ul>{experience.map((item) => <li key={item}><span>↳</span>{item}</li>)}</ul></div>
-          </div>
-        </section>
-
-        <section className="projects section section-lined" id="projects">
-          <div className="section-heading"><span className="section-index">03 /</span><h2>Selected <span>builds</span></h2></div>
-          <div className="project-list">{projects.map((project) => <article className="project-card" key={project.number}><div className="project-topline"><span>{project.number} / PROJECT</span><span className="project-proof">{project.proof}</span></div><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.tech.map((tech) => <span className="tag" key={tech}>{tech}</span>)}</div><div className="project-line" /></article>)}</div>
-        </section>
-
-        <section className="skills section section-lined" id="skills">
-          <div className="section-heading"><span className="section-index">04 /</span><h2>Technical <span>stack</span></h2></div>
-          <div className="skills-table">{skillGroups.map((group) => <div className="skill-row" key={group.label}><span className="skill-label">{group.label}</span><div className="skill-items">{group.items.map((item) => <span key={item}>{item}</span>)}</div></div>)}</div>
-        </section>
-
-        <section className="education section section-lined" id="education">
-          <div className="section-heading"><span className="section-index">05 /</span><h2>Foundation <span>& proof</span></h2></div>
-          <div className="foundation-grid"><div className="foundation-block"><span className="mini-label">EDUCATION</span><h3>B.Sc.</h3><p>Mohota Science College</p><span className="score">73.5%</span></div><div className="foundation-block achievement"><span className="mini-label">ACHIEVEMENT</span><div className="trophy-mark">1<span>st</span></div><p>Intercollegiate competition for a Robotics and IoT-based robot project.</p></div></div>
-        </section>
-
-        <section className="contact section section-lined" id="contact">
-          <div className="contact-grid"><div><span className="section-index">06 / CONTACT</span><h2>Let’s make<br /><em>something useful.</em></h2><p>Have a problem worth solving? I’m interested in the systems, products, and ideas that make a real difference.</p></div><div className="contact-links"><a href="mailto:pathrabenikhil23@gmail.com"><span className="link-type">EMAIL</span><span>pathrabenikhil23@gmail.com</span><ExternalIcon /></a><a href="https://www.linkedin.com/in/nikhil-pathrabe" target="_blank" rel="noreferrer"><span className="link-type">LINKEDIN</span><span>nikhil-pathrabe</span><ExternalIcon /></a><a href="https://github.com/NitexnNikhil" target="_blank" rel="noreferrer"><span className="link-type">GITHUB</span><span>NitexnNikhil</span><ExternalIcon /></a></div></div>
-          <footer className="site-footer"><span>NP/ — AI Engineer & Software Developer</span><span>Built with clarity, deployed with intent.</span></footer>
-        </section>
-      </main>
+    <div className="voice-panel">
+      <div className="panel-heading"><Radio size={19} /> Interview agent <span>Voice flow</span></div>
+      <svg className="wave" viewBox="0 0 420 140" aria-hidden="true">
+        {Array.from({ length: 84 }, (_, i) => {
+          const group = Math.floor(i / 28);
+          const x = i % 28;
+          const envelope = Math.sin(Math.PI * x / 27) ** 2;
+          const height = 4 + envelope * (38 + 28 * Math.sin(i * 2.3) + 21 * Math.cos(i * 0.54) + 23);
+          return <rect key={i} x={i * 5 + 1} y={(140 - height) / 2} width="3" height={height} rx="1.5"
+            fill={group === stage ? 'var(--acid)' : '#65746c'} />;
+        })}
+      </svg>
+      <div className="stage-buttons" role="group" aria-label="Interview agent stages">
+        {stages.map(([label], i) => (
+          <button type="button" key={label} aria-pressed={i === stage} onClick={() => setStage(i)}>
+            <span>0{i + 1}</span> {label}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite">{stages[stage][1]}</p>
     </div>
   );
 }
 
-export default App;
+function Tags({ items }) {
+  return <div className="tag-row">{items.map(item => <span key={item}>{item}</span>)}</div>;
+}
+
+function ProjectGallery() {
+  const [filter, setFilter] = useState('Featured');
+  const categories = ['Featured', ...new Set(projects.map(p => p.category)), 'All'];
+  const visible = filter === 'Featured' ? projects.slice(0, 6)
+    : projects.filter(item => filter === 'All' || item.category === filter);
+
+  return (
+    <section className="gallery section-pad" id="projects" aria-labelledby="projects-title">
+      <p className="eyebrow">Public repositories</p>
+      <div className="gallery-top">
+        <h2 id="projects-title">Selected projects</h2>
+        <a className="inline-link" href={github + '?tab=repositories'}>All repositories <ArrowUpRight size={16} /></a>
+      </div>
+      <div className="filters" role="group" aria-label="Filter projects">
+        {categories.map(label => (
+          <button type="button" key={label} aria-pressed={label === filter} onClick={() => setFilter(label)}>
+            {label}{label === 'All' && ' (' + projects.length + ')'}
+          </button>
+        ))}
+      </div>
+      <div className="repo-grid" aria-live="polite">
+        {visible.map(({ title, repo, category, summary, stack }) => (
+          <a className="repo-card" href={github + '/' + repo} key={repo}>
+            <div className="repo-top"><span>{category}</span><ArrowUpRight size={20} /></div>
+            <h3>{title}</h3>
+            <p>{summary}</p>
+            <Tags items={stack} />
+            <span className="repo-link">View on GitHub →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export default function App() {
+  return (
+    <div className="site-shell portfolio">
+      <a className="skip" href="#top">Skip to content</a>
+      <header className="nav-wrap">
+        <a className="wordmark" href="#top"><span className="wordmark-mark">NP</span> Nikhil Pathrabe</a>
+        <nav className="nav-links" aria-label="Main navigation">
+          <a href="#work">Experience</a><a href="#projects">Projects</a>
+          <a href="#skills">Skills</a><a href="#contact">Contact</a>
+        </nav>
+        <a className="nav-cta" href={github}>GitHub <ArrowUpRight size={16} /></a>
+      </header>
+
+      <main id="top">
+        <section className="hero section-pad" aria-labelledby="intro">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="eyebrow-dot" /> AI Engineer at Bootcoding</p>
+            <h1 id="intro">Nikhil<br /><em>Pathrabe</em></h1>
+            <p className="hero-lede">I build real-time voice agents and Python backends. My work spans AI interviews, document retrieval and cloud deployments.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#projects">View projects <ArrowUpRight size={17} /></a>
+              <a className="button button-quiet" href={resume} download><Download size={16} /> Download resume</a>
+            </div>
+          </div>
+          <VoiceFlow />
+        </section>
+
+        <section className="career section-pad" id="work" aria-labelledby="career-title">
+          <div className="career-intro">
+            <p className="eyebrow">Professional experience</p>
+            <h2 id="career-title">AI Engineer</h2>
+            <h3>Bootcoding Pvt. Ltd.</h3>
+            <p className="dates">September 2025 — Present</p>
+            <p>I helped deploy an AI interview platform serving around 200,000 students. I also built CI/CD workflows for releasing updates to Google Cloud.</p>
+          </div>
+          <div>{work.map(({ title, summary, stack }, index) => (
+            <article className="work-item" key={title}>
+              <span className="index">0{index + 1}</span>
+              <div><h3>{title}</h3><p>{summary}</p><Tags items={stack} /></div>
+            </article>
+          ))}</div>
+        </section>
+
+        <ProjectGallery />
+
+        <section className="expertise section-pad" id="skills" aria-labelledby="skills-title">
+          <div>
+            <p className="eyebrow">Technical skills</p>
+            <h2 id="skills-title">Tools I use</h2>
+            <p>Python is my main language. I use it to connect speech services, build APIs and automate data pipelines. I also work with Go for speech processing and Java for backend and Android projects.</p>
+            <div className="location"><MapPin size={16} /> Nagpur, India</div>
+          </div>
+          <div className="skill-grid">
+            {skills.map(([Icon, name, details]) => (
+              <div className="skill-item" key={name}>
+                <Icon size={20} /><div><strong>{name}</strong><span>{details}</span></div>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="background section-pad" aria-label="Education and recognition">
+          <div><p className="eyebrow">Education</p><h3>B.Sc. · Mohota Science College</h3><p>73.5%</p></div>
+          <div><p className="eyebrow">Recognition</p><h3>Robotics &amp; IoT competition</h3><p>Winner</p></div>
+        </section>
+
+        <section className="contact section-pad" id="contact" aria-labelledby="contact-title">
+          <div className="contact-inner">
+            <p className="eyebrow">Contact</p>
+            <h2 id="contact-title">Get in <em>touch.</em></h2>
+            <a className="contact-email" href={'mailto:' + email}>{email} <ArrowUpRight size={21} /></a>
+            <div className="contact-footer">
+              <a href={github}>GitHub <ArrowUpRight size={16} /></a>
+              <a href="https://www.linkedin.com/in/nikhil-pathrabe">LinkedIn <ArrowUpRight size={16} /></a>
+              <a href={resume} download>Resume <Download size={16} /></a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="footer"><span>© {new Date().getFullYear()} Nikhil Pathrabe</span><a href="#top">Back to top ↑</a></footer>
+    </div>
+  );
+}
