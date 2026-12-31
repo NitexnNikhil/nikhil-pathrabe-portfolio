@@ -225,9 +225,27 @@ export default function App() {
             ))}
           </div>
         </section>
-        <section className="background section-pad" aria-label="Education and recognition">
-          <div><p className="eyebrow">Education</p><h3>B.Sc. · Mohota Science College</h3><p>73.5%</p></div>
-          <div><p className="eyebrow">Recognition</p><h3>Robotics &amp; IoT competition</h3><p>Winner</p></div>
+        <section className="background section-pad" id="education" aria-label="Education and recognition">
+          <div>
+            <p className="eyebrow">Education</p>
+            <h3>Master of Computer Applications (MCA)</h3>
+            <p>RTM Nagpur University<br />2022–2024 · CGPA 7.56</p>
+          </div>
+          <div>
+            <p className="eyebrow">Undergraduate degree</p>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p>RTM Nagpur University<br />2019–2022 · CGPA 8.25</p>
+          </div>
+          <div>
+            <p className="eyebrow">Minor in Computer Science &amp; Engineering</p>
+            <h3>Python &amp; Artificial Intelligence</h3>
+            <p>IIT Masai · Online<br />2024–2025 · CGPA 7.8</p>
+          </div>
+          <div>
+            <p className="eyebrow">Recognition</p>
+            <h3>Robotics &amp; IoT competition</h3>
+            <p>Winner</p>
+          </div>
         </section>
 
         <section className="contact section-pad" id="contact" aria-labelledby="contact-title">
