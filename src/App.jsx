@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Download, MapPin, Radio, BrainCircuit, Database, Terminal } from 'lucide-react';
 
-const github = 'https://github.com/NitexnNikhil';
 const resume = '/assets/Nikhil-Pathrabe-Resume.pdf';
 const email = 'pathrabenikhil23@gmail.com';
 
@@ -25,62 +24,62 @@ const work = [
 
 const projects = [
   {
-    title: 'Streaming voice assistant', repo: 'ollama-phanon-pocs', category: 'Voice AI',
+    title: 'Streaming voice assistant', category: 'Voice AI',
     summary: 'Starts speaking before Gemini finishes its reply. The app batches incoming text, synthesizes speech with Phonon and streams audio to the browser over a WebSocket.',
     stack: ['Python', 'Gemini', 'Ollama', 'Streamlit'],
   },
   {
-    title: 'Readiness report API', repo: 'readiness-api', category: 'Backend & data',
+    title: 'Readiness report API', category: 'Backend & data',
     summary: 'Turns assessment JSON into HTML and PDF reports. If browser-based PDF generation is unavailable, the API switches to a local renderer.',
     stack: ['FastAPI', 'Python', 'HTML', 'PDF'],
   },
   {
-    title: 'Speech-to-text service', repo: 'stt_service', category: 'Voice AI',
+    title: 'Speech-to-text service', category: 'Voice AI',
     summary: 'Sends an audio file to Deepgram, extracts the transcript from its JSON response and saves the text for later processing.',
     stack: ['Go', 'Deepgram', 'JSON'],
   },
   {
-    title: 'Redis export utility', repo: 'migration', category: 'Backend & data',
+    title: 'Redis export utility', category: 'Backend & data',
     summary: 'Exports Upstash data in parallel batches. Choose fast multi-key reads for string values or a full backup that captures key types and expiry times.',
     stack: ['Python', 'Redis', 'Multithreading'],
   },
   {
-    title: 'Multilingual tour guide', repo: 'Tour-Guide-Agent', category: 'Voice AI',
+    title: 'Multilingual tour guide', category: 'Voice AI',
     summary: 'Records a spoken question, selects a response language and reads the answer aloud. Conversation history gives the guide context for follow-up questions.',
     stack: ['Python', 'Speech recognition', 'TTS'],
   },
   {
-    title: 'City tour optimizer', repo: 'Travelling-Salesman-City-Tour-Optimizer', category: 'Applications',
+    title: 'City tour optimizer', category: 'Applications',
     summary: 'Reads stops from a CSV, computes distances with the Haversine formula and uses a greedy heuristic to plan a tour. The route exports as GeoJSON for mapping.',
     stack: ['Python', 'Algorithms', 'GeoJSON'],
   },
   {
-    title: 'LiveKit RPC demo', repo: 'RPC-Calling', category: 'Voice AI',
+    title: 'LiveKit RPC demo', category: 'Voice AI',
     summary: 'Demonstrates how a participant can call a function on a LiveKit agent and receive a personalized greeting based on their room identity.',
     stack: ['Python', 'LiveKit', 'RPC'],
   },
   {
-    title: 'Interview question extractor', repo: 'MAANG-Question-Extractor', category: 'Backend & data',
+    title: 'Interview question extractor', category: 'Backend & data',
     summary: 'Filters a JSON question bank by company, writes the selected interview questions to a separate file and uploads the result to Upstash.',
     stack: ['Python', 'JSON', 'Redis'],
   },
   {
-    title: 'TrueFit health app', repo: 'Truefit-Health-Application', category: 'Applications',
-    summary: 'An Android project for finding doctors, browsing medicines and booking lab tests. The repository includes the application package and a walkthrough.',
+    title: 'TrueFit health app', category: 'Applications',
+    summary: 'An Android app for finding doctors, browsing medicines and booking lab tests.',
     stack: ['Java', 'Android', 'SQLite'],
   },
   {
-    title: 'Camera motion detection', repo: 'Python-Face-Detection-System', category: 'Applications',
+    title: 'Camera motion detection', category: 'Applications',
     summary: 'Compares successive video frames to identify regions where movement occurs and trigger an alert.',
     stack: ['Python', 'OpenCV'],
   },
   {
-    title: 'Gemini chat', repo: 'streamlit', category: 'Applications',
+    title: 'Gemini chat', category: 'Applications',
     summary: 'A text chat interface that keeps the current conversation in Streamlit session state across page reruns.',
     stack: ['Python', 'Gemini', 'Streamlit'],
   },
   {
-    title: 'Project scaffolding tool', repo: 'project-creation', category: 'Backend & data',
+    title: 'Project scaffolding tool', category: 'Backend & data',
     summary: 'Converts a text directory tree into folders and files on disk, handling tree symbols, comments and quoted paths across operating systems.',
     stack: ['Python', 'CLI', 'File systems'],
   },
@@ -138,11 +137,8 @@ function ProjectGallery() {
 
   return (
     <section className="gallery section-pad" id="projects" aria-labelledby="projects-title">
-      <p className="eyebrow">Public repositories</p>
-      <div className="gallery-top">
-        <h2 id="projects-title">Selected projects</h2>
-        <a className="inline-link" href={github + '?tab=repositories'}>All repositories <ArrowUpRight size={16} /></a>
-      </div>
+      <p className="eyebrow">Personal work</p>
+      <h2 id="projects-title">Selected projects</h2>
       <div className="filters" role="group" aria-label="Filter projects">
         {categories.map(label => (
           <button type="button" key={label} aria-pressed={label === filter} onClick={() => setFilter(label)}>
@@ -150,15 +146,14 @@ function ProjectGallery() {
           </button>
         ))}
       </div>
-      <div className="repo-grid" aria-live="polite">
-        {visible.map(({ title, repo, category, summary, stack }) => (
-          <a className="repo-card" href={github + '/' + repo} key={repo}>
-            <div className="repo-top"><span>{category}</span><ArrowUpRight size={20} /></div>
+      <div className="project-grid" aria-live="polite">
+        {visible.map(({ title, category, summary, stack }) => (
+          <article className="project-card" key={title}>
+            <span className="project-category">{category}</span>
             <h3>{title}</h3>
             <p>{summary}</p>
             <Tags items={stack} />
-            <span className="repo-link">View on GitHub →</span>
-          </a>
+          </article>
         ))}
       </div>
     </section>
@@ -175,7 +170,7 @@ export default function App() {
           <a href="#work">Experience</a><a href="#projects">Projects</a>
           <a href="#skills">Skills</a><a href="#contact">Contact</a>
         </nav>
-        <a className="nav-cta" href={github}>GitHub <ArrowUpRight size={16} /></a>
+        <a className="nav-cta" href={'mailto:' + email}>Email me <ArrowUpRight size={16} /></a>
       </header>
 
       <main id="top">
@@ -254,7 +249,6 @@ export default function App() {
             <h2 id="contact-title">Get in <em>touch.</em></h2>
             <a className="contact-email" href={'mailto:' + email}>{email} <ArrowUpRight size={21} /></a>
             <div className="contact-footer">
-              <a href={github}>GitHub <ArrowUpRight size={16} /></a>
               <a href="https://www.linkedin.com/in/nikhil-pathrabe">LinkedIn <ArrowUpRight size={16} /></a>
               <a href={resume} download>Resume <Download size={16} /></a>
             </div>
